@@ -28,6 +28,7 @@ import { SourceTab } from './sourceTab';
 import { TabbedPane } from '@web/components/tabbedPane';
 import type { TabbedPaneTabModel } from '@web/components/tabbedPane';
 import { Timeline } from './timeline';
+import { PlaybackControl } from './playbackControl';
 import { MetadataView } from './metadataView';
 import { AttachmentsTab } from './attachmentsTab';
 import { AnnotationsTab } from './annotationsTab';
@@ -370,6 +371,11 @@ const PartitionedWorkbench: React.FunctionComponent<WorkbenchProps & { partition
       sdkLanguage={sdkLanguage}
       selectedTime={selectedTime}
       setSelectedTime={setSelectedTime}
+    />}
+    {!hideTimeline && <PlaybackControl
+      actions={actions || []}
+      selectedAction={selectedAction}
+      onActionSelected={onActionSelected}
     />}
     <SplitView
       sidebarSize={250}
